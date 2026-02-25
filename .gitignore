@@ -1,0 +1,19 @@
+# Data (too large, anyone can download it)
+data/
+
+# Model weights (too large for GitHub)
+*.pth
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Mac files
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
