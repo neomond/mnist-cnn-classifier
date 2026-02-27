@@ -2,7 +2,7 @@
 data/
 
 # Model weights (too large for GitHub)
-*.pth
+outputs/*.pth
 
 # Python cache
 __pycache__/

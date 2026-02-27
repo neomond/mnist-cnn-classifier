@@ -1,6 +1,6 @@
 # MNIST Handwritten Digit Classifier
 
-A convolutional neural network achieving **>98% accuracy** on the MNIST handwritten digit classification benchmark, built with PyTorch.
+A convolutional neural network achieving **99.08% accuracy** on MNIST, built with PyTorch. Features a production-style pipeline with reproducibility, CLI configuration, structured logging, and comprehensive error analysis.
 
 ## Architecture
 
@@ -17,82 +17,71 @@ Input [1, 28, 28]
 
 | Metric | Value |
 |--------|-------|
-| Test Accuracy | **99.XX%** |
-| Parameters | ~250K |
-| Training Time | ~XXs (15 epochs, CPU) |
+| Test Accuracy | **99.08%** |
+| Parameters | 458,890 |
+| Training Time | 35s (5 epochs, Apple MPS) |
+| Total Errors | 92 / 10,000 |
 
 ### Training Curves
-![Training Curves](03_training_curves.png)
+![Training Curves](outputs/03_training_curves.png)
 
 ### Confusion Matrix
-![Confusion Matrix](04_confusion_matrix.png)
+![Confusion Matrix](outputs/04_confusion_matrix.png)
 
 ### Most Confident Wrong Predictions
-![Wrong Predictions](05_wrong_predictions.png)
+![Wrong Predictions](outputs/05_wrong_predictions.png)
 
 ### Learned Conv Filters (Layer 1)
-![Conv Filters](07_conv_filters.png)
+![Conv Filters](outputs/07_conv_filters.png)
 
 ### Feature Map Activations
-![Feature Maps](08_feature_maps.png)
+![Feature Maps](outputs/08_feature_maps.png)
 
 ## Quick Start
 
 ```bash
 pip install torch torchvision matplotlib numpy
 
-# Train from scratch
-python mnist_classifier.py
+# Train with defaults
+python mnist_cnn_classifier.py
 
-# Load pretrained model
-python -c "
-import torch
-from mnist_classifier import CNN
-model = CNN()
-model.load_state_dict(torch.load('best_model.pth'))
-print('Model loaded successfully')
-"
+# Custom hyperparameters
+python mnist_cnn_classifier.py --epochs 10 --batch_size 256 --lr 0.0005
 ```
 
 ## Techniques
 
-- **Data augmentation** — random rotation (±10°) and translation (±10%) to improve generalization
-- **Batch normalization** — after each convolutional layer for stable training
+- **Reproducibility** — fixed seeds across all random generators for deterministic results
+- **Data augmentation** — random rotation (±10°) and translation (±10%)
+- **Batch normalization** — after each conv layer for stable training
 - **Dropout** (0.5) — in the classifier head to reduce overfitting
 - **LR scheduling** — ReduceLROnPlateau for adaptive learning rate decay
-- **Early model saving** — best checkpoint preserved based on test accuracy
+- **Auto device selection** — CUDA → MPS → CPU detection
 
 ## Project Structure
 
 ```
-├── mnist_classifier.py       Main training & evaluation script
-├── best_model.pth            Best model weights
-├── mnist_cnn_checkpoint.pth  Full training checkpoint
-├── 01_samples.png            Dataset sample visualization
-├── 02_class_distribution.png Class balance analysis
-├── 03_training_curves.png    Loss & accuracy over epochs
-├── 04_confusion_matrix.png   Per-class prediction analysis
-├── 05_wrong_predictions.png  Most confident misclassifications
-├── 06_correct_predictions.png Sample correct predictions
-├── 07_conv_filters.png       Learned convolutional filters
-├── 08_feature_maps.png       Feature activations for a sample
+├── mnist_cnn_classifier.py        Training & evaluation pipeline
+├── outputs/
+│   ├── best_model.pth             Best model weights
+│   ├── checkpoint.pth             Full training checkpoint
+│   ├── 01_samples.png             Dataset samples
+│   ├── 02_class_distribution.png  Class balance
+│   ├── 03_training_curves.png     Loss & accuracy curves
+│   ├── 04_confusion_matrix.png    Prediction analysis
+│   ├── 05_wrong_predictions.png   Most confident errors
+│   ├── 06_correct_predictions.png Correct prediction samples
+│   ├── 07_conv_filters.png        Learned conv filters
+│   └── 08_feature_maps.png        Layer 1 activations
 └── README.md
 ```
-
-## Key Takeaways
-
-- Complete ML pipeline: data → model → train → evaluate → analyze → deploy
-- PyTorch training pattern: `zero_grad → forward → loss → backward → step`
-- CNN filters learn interpretable edge and texture detectors even on simple datasets
-- Error analysis reveals model failure modes — most confusion occurs between visually similar digit pairs (e.g., 4↔9, 3↔5, 7↔2)
 
 ## Requirements
 
 - Python 3.10+
 - PyTorch 2.x
 - torchvision
-- matplotlib
-- numpy
+- matplotlib, numpy
 
 ## License
 
